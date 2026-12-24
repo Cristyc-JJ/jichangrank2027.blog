@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const HOST = 'jichangrank2027.blog';
-const KEY = '79b2506d662d4ebc8ddb914b17e6de55';
+const KEY = 'bbb0a9dd4a54416585731c20aeb2c4e6';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const SITEMAP_PATH = path.resolve('src/.vitepress/dist/sitemap.xml');
 
