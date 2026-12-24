@@ -11,6 +11,7 @@ export interface AirportRecord {
   initial: string;
   logo: string;
   registerUrl: string;
+  registerUrls?: string[];
   isFeatured: boolean;
   commercialDisclosure?: string;
   tagline: string;
@@ -50,6 +51,25 @@ export interface AirportRecord {
   pendingItems: string[];
 }
 
+export const EDGENOVA_REGISTER_URLS: string[] = [
+  'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+  'https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9',
+  'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+];
+
+export function pickRegisterUrl(fallbackUrl: string, pool?: readonly string[]): string {
+  if (!pool || pool.length === 0) return fallbackUrl;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+export function applyRandomRegisterUrl(event: MouseEvent, fallbackUrl: string, pool?: readonly string[]): void {
+  if (!pool || pool.length === 0) return;
+  const el = event.currentTarget as HTMLAnchorElement | null;
+  if (el) {
+    el.href = pickRegisterUrl(fallbackUrl, pool);
+  }
+}
+
 export const AIRPORTS: AirportRecord[] = [
   {
     id: 'edgenova',
@@ -59,7 +79,8 @@ export const AIRPORTS: AirportRecord[] = [
     nameEn: 'EdgeNova',
     initial: 'B',
     logo: '/logos/airports/edgenova.webp',
-    registerUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrl: EDGENOVA_REGISTER_URLS[0],
+    registerUrls: EDGENOVA_REGISTER_URLS,
     isFeatured: true,
     commercialDisclosure: '本站商业主推合作方。本页包含推广链接，通过链接注册可能为本站带来佣金，但不影响对价格折算规则、未知参数与购买风险的如实披露。',
     tagline: '全线 IPLC 专线资料已收录 · 提供限时体验月付与年付折算优惠方案',

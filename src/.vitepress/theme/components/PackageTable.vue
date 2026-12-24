@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { applyRandomRegisterUrl } from '../../../data/airports';
 import { PACKAGES } from '../../../data/packages';
 
 const props = withDefaults(defineProps<{
@@ -77,7 +78,14 @@ const filtered = computed(() => {
               </span>
             </td>
             <td>
-              <a :href="pkg.registerUrl" target="_blank" rel="sponsored noopener noreferrer" class="og-btn og-btn-sm og-btn-glass">
+              <a
+                :href="pkg.registerUrl"
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                class="og-btn og-btn-sm og-btn-glass"
+                @click="applyRandomRegisterUrl($event, pkg.registerUrl, pkg.registerUrls)"
+                @auxclick="applyRandomRegisterUrl($event, pkg.registerUrl, pkg.registerUrls)"
+              >
                 官方入口 ↗
               </a>
             </td>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { applyRandomRegisterUrl } from '../../../data/airports';
 import type { AirportRecord } from '../../../data/airports';
 
 defineProps<{
@@ -83,6 +84,8 @@ defineProps<{
         rel="sponsored noopener noreferrer"
         class="og-btn og-btn-sm"
         :class="rank === 1 && airport.isFeatured ? 'og-btn-white' : 'og-btn-dark'"
+        @click="applyRandomRegisterUrl($event, airport.registerUrl, airport.registerUrls)"
+        @auxclick="applyRandomRegisterUrl($event, airport.registerUrl, airport.registerUrls)"
       >
         官方注册入口 ↗
       </a>

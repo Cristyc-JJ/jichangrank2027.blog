@@ -1,3 +1,4 @@
+import { EDGENOVA_REGISTER_URLS } from './airports';
 import type { BillingCycle, VerificationStatus } from './airports';
 
 export interface PackageRecord {
@@ -18,6 +19,7 @@ export interface PackageRecord {
   discountRule: string;
   verificationStatus: VerificationStatus;
   registerUrl: string;
+  registerUrls?: string[];
   note: string;
 }
 
@@ -39,7 +41,8 @@ export const PACKAGES: PackageRecord[] = [
     couponCode: 'xk808',
     discountRule: '活动体验价，叠加优惠码情况以结账页为准',
     verificationStatus: '部分核验',
-    registerUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrl: EDGENOVA_REGISTER_URLS[0],
+    registerUrls: EDGENOVA_REGISTER_URLS,
     note: '商业主推品牌体验档，适合首次月付试错；与年付折算价不同。',
   },
   {
@@ -59,7 +62,8 @@ export const PACKAGES: PackageRecord[] = [
     couponCode: 'xk808',
     discountRule: '需使用优惠券且按年付结算，折算约 ¥5.9/月；非直接单月付款价格。',
     verificationStatus: '部分核验',
-    registerUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrl: EDGENOVA_REGISTER_URLS[0],
+    registerUrls: EDGENOVA_REGISTER_URLS,
     note: '明确区分：年付优惠参考总价约 ¥70.8–¥89/年区间（以官网用券后实付为准），严禁将折算价误认为月付价。',
   },
   {

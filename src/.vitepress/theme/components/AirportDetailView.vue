@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { AIRPORT_BY_SLUG } from '../../../data/airports';
+import { AIRPORT_BY_SLUG, applyRandomRegisterUrl } from '../../../data/airports';
 import { PACKAGES } from '../../../data/packages';
 
 const props = defineProps<{ slug: string }>();
@@ -27,7 +27,15 @@ const pkgs = computed(() => PACKAGES.filter(p => p.airportSlug === props.slug));
         </div>
       </div>
       <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-        <a :href="a.registerUrl" target="_blank" rel="sponsored noopener noreferrer" class="og-btn og-btn-dark" style="text-decoration: none; color: #fff;">
+        <a
+          :href="a.registerUrl"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          class="og-btn og-btn-dark"
+          style="text-decoration: none; color: #fff;"
+          @click="applyRandomRegisterUrl($event, a.registerUrl, a.registerUrls)"
+          @auxclick="applyRandomRegisterUrl($event, a.registerUrl, a.registerUrls)"
+        >
           官方注册入口 ↗
         </a>
         <a href="/airports/compare/" class="og-btn og-btn-glass" style="text-decoration: none;">加入横向对比</a>

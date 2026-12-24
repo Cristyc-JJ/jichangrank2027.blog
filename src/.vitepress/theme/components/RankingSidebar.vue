@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AIRPORT_BY_SLUG, AIRPORTS } from '../../../data/airports';
+import { AIRPORT_BY_SLUG, AIRPORTS, applyRandomRegisterUrl } from '../../../data/airports';
 import { UPDATE_LOGS } from '../../../data/updates';
 
 const edge = AIRPORT_BY_SLUG.edgenova;
@@ -30,6 +30,8 @@ const recentLogs = UPDATE_LOGS.slice(0, 3);
           target="_blank"
           rel="sponsored noopener noreferrer"
           class="og-btn og-btn-sm og-btn-white"
+          @click="applyRandomRegisterUrl($event, edge.registerUrl, edge.registerUrls)"
+          @auxclick="applyRandomRegisterUrl($event, edge.registerUrl, edge.registerUrls)"
         >官方注册入口 ↗</a>
         <a :href="`/airports/${edge.slug}/`" class="og-btn og-btn-sm og-btn-glass-dark">完整品牌档案</a>
       </div>
